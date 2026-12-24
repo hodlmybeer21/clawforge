@@ -70,7 +70,7 @@ export default function PricingPage() {
             <span className="font-bold text-lg">Claw<span className="text-purple-400">Forge</span></span>
           </a>
           <a href="/#waitlist" className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-white text-sm font-medium transition-colors">
-            Get early access
+            View concept
           </a>
         </div>
       </div>

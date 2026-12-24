@@ -19,8 +19,8 @@ export default function Navbar() {
           <a href="#how" className="hover:text-purple-400 transition-colors">How it works</a>
           <a href="#pricing" className="hover:text-purple-400 transition-colors">Pricing</a>
           <a href="#built" className="hover:text-purple-400 transition-colors">Built by ClawForge</a>
-          <a href="#waitlist" className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-white transition-colors">
-            Get early access
+          <a href="/#waitlist" className="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-white transition-colors">
+            View concept
           </a>
         </div>
 
@@ -36,8 +36,8 @@ export default function Navbar() {
           <a href="#how" onClick={() => setOpen(false)} className="hover:text-purple-400 py-1">How it works</a>
           <a href="#pricing" onClick={() => setOpen(false)} className="hover:text-purple-400 py-1">Pricing</a>
           <a href="#built" onClick={() => setOpen(false)} className="hover:text-purple-400 py-1">Built by ClawForge</a>
-          <a href="#waitlist" onClick={() => setOpen(false)} className="px-4 py-2.5 bg-purple-600 rounded-lg text-white text-center mt-1">
-            Get early access
+          <a href="/#waitlist" onClick={() => setOpen(false)} className="px-4 py-2.5 bg-purple-600 rounded-lg text-white text-center mt-1">
+            View concept
           </a>
         </div>
       )}
