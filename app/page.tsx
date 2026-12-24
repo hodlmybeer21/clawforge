@@ -1,35 +1,4 @@
-'use client'
-
-import { useState } from 'react'
-
 export default function Home() {
-  const [email, setEmail] = useState('')
-  const [idea, setIdea] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [waitlistStatus, setWaitlistStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-
-  const handleWaitlist = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email) return
-    setWaitlistStatus('loading')
-    try {
-      const res = await fetch('/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, idea: idea || 'Not specified' })
-      })
-      if (res.ok) {
-        setWaitlistStatus('success')
-        setEmail('')
-        setIdea('')
-      } else {
-        setWaitlistStatus('error')
-      }
-    } catch {
-      setWaitlistStatus('error')
-    }
-  }
-
   const examples = [
     { emoji: '🤖', title: 'AI SaaS Tools', desc: 'Content bots, data scrapers, automation platforms — built and deployed live' },
     { emoji: '🛒', title: 'E-commerce Brands', desc: 'Dropshipping stores, print-on-demand brands, digital product shops' },
@@ -58,7 +27,7 @@ export default function Home() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full text-purple-300 text-sm font-medium mb-8">
             <span>🦞</span>
-            <span>Autonomous startup factory</span>
+            <span>Concept preview</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight">
@@ -67,12 +36,12 @@ export default function Home() {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-10 leading-relaxed max-w-2xl mx-auto px-2">
-            ClawForge is an autonomous AI agent that researches, builds, deploys, and runs your business 24/7 — while you sleep. Powered by OpenClaw + MiniMax Max.
+            Explore a proposed AI workflow for researching, building and running a business. This is an illustration, not a live service.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center px-4 mb-8">
             <a href="#waitlist" className="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl transition-all text-center">
-              Start building now
+              View concept
             </a>
             <a href="#how" className="px-8 py-4 border border-purple-500/40 hover:border-purple-500 rounded-xl font-semibold transition-all text-center text-purple-300">
               See how it works
@@ -80,7 +49,7 @@ export default function Home() {
           </div>
 
           <p className="text-gray-600 text-sm">
-            First 100 users get lifetime 50% off • Already launched 0 businesses overnight
+            Signup is closed. No businesses have launched.
           </p>
         </div>
       </section>
@@ -149,7 +118,7 @@ export default function Home() {
                 <li>❌ Custom domains</li>
               </ul>
               <a href="#waitlist" className="block text-center px-4 py-3 border border-purple-500/40 rounded-xl hover:bg-purple-500/10 transition-colors text-purple-300 text-sm font-medium">
-                Join waitlist
+                View concept
               </a>
             </div>
 
@@ -169,7 +138,7 @@ export default function Home() {
                 <li>✅ Priority build queue</li>
               </ul>
               <a href="#waitlist" className="block text-center px-4 py-3 bg-purple-600 hover:bg-purple-700 rounded-xl transition-colors text-white text-sm font-bold">
-                Join waitlist
+                View concept
               </a>
             </div>
 
@@ -189,55 +158,19 @@ export default function Home() {
                 <li>✅ Priority compute + dedicated agent workers</li>
               </ul>
               <a href="#waitlist" className="block text-center px-4 py-3 border border-cyan-500/40 rounded-xl hover:bg-cyan-500/10 transition-colors text-cyan-300 text-sm font-medium">
-                Join waitlist
+                View concept
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Waitlist */}
-      <section id="waitlist" className="py-20 px-4 sm:px-6 bg-purple-900/10 border-t border-purple-500/10">
-        <div className="max-w-xl mx-auto text-center">
-          <span className="text-4xl mb-4 block">🦞</span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Get early access</h2>
-          <p className="text-gray-400 mb-8 leading-relaxed text-sm sm:text-base">
-            First 100 users get lifetime 50% off. Describe your dream business — we'll prioritize builders with real ideas.
-          </p>
-
-          {waitlistStatus === 'success' ? (
-            <div className="p-6 bg-purple-500/10 border border-purple-500/30 rounded-xl">
-              <span className="text-2xl">🚀</span>
-              <p className="text-purple-300 font-semibold mt-2">You're on the list.</p>
-              <p className="text-gray-400 text-sm mt-1">We'll be in touch soon. Get ready to build.</p>
-            </div>
-          ) : (
-            <form onSubmit={handleWaitlist} className="flex flex-col gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                required
-                className="px-4 py-3.5 bg-white/10 border border-purple-500/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors"
-              />
-              <textarea
-                value={idea}
-                onChange={e => setIdea(e.target.value)}
-                placeholder="What business do you want ClawForge to build? (optional)"
-                rows={3}
-                className="px-4 py-3.5 bg-white/10 border border-purple-500/30 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors resize-none"
-              />
-              <button
-                type="submit"
-                disabled={waitlistStatus === 'loading'}
-                className="px-6 py-3.5 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-600/50 text-white font-bold rounded-xl transition-colors"
-              >
-                {waitlistStatus === 'loading' ? '...' : 'Claim my spot →'}
-              </button>
-            </form>
-          )}
-        </div>
+      <section id="waitlist" tabIndex={-1} aria-labelledby="concept-title"
+        className="scroll-mt-24 py-20 px-6 text-center bg-purple-900/10 border-t border-purple-500/20">
+        <h2 id="concept-title" className="text-3xl font-bold mb-4">Concept preview — signup closed</h2>
+        <p className="max-w-lg mx-auto text-gray-300">
+          The workflow and plans above are examples. We’re not accepting email addresses or business ideas.
+        </p>
       </section>
     </>
   )
